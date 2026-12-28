@@ -1,0 +1,152 @@
+{
+  "runId": "E2E-JMDAZX-20261228",
+  "dah": "52032110900105278",
+  "cases": [
+    {
+      "id": "E01",
+      "param": "gxy-type-0",
+      "type": 0,
+      "dynamicTitle": "随访",
+      "guid": null,
+      "ywrq": null,
+      "expectedActivity": "ChronicDiseasesNewActivity",
+      "expectedFields": []
+    },
+    {
+      "id": "E01",
+      "param": "tnb-type-1",
+      "type": 1,
+      "dynamicTitle": "随访",
+      "guid": null,
+      "ywrq": null,
+      "expectedActivity": "ChronicDiseasesNewActivity",
+      "expectedFields": []
+    },
+    {
+      "id": "E01",
+      "param": "mzf-type-2",
+      "type": 2,
+      "dynamicTitle": "随访",
+      "guid": "e59adbbf-0d33-4ff4-88e3-2e52b7650270",
+      "ywrq": "2026-10-27",
+      "expectedDynamicText": "(慢阻肺) 测试卫生院|宋清晏|2026-10-27",
+      "expectedActivity": "ChronicDiseasesNewActivity",
+      "expectedFields": ["52032110900105278", "2026-10-27", "慢阻肺"]
+    },
+    {
+      "id": "E01",
+      "param": "mzf-type-3",
+      "type": 3,
+      "dynamicTitle": "随访",
+      "guid": null,
+      "ywrq": null,
+      "expectedActivity": "ChronicDiseasesNewActivity",
+      "expectedFields": []
+    },
+    {
+      "id": "E01",
+      "param": "jsb-type-4",
+      "type": 4,
+      "dynamicTitle": "随访",
+      "guid": null,
+      "ywrq": null,
+      "expectedActivity": "PsychosisActivity",
+      "expectedFields": []
+    },
+    {
+      "id": "E01",
+      "param": "fjh-type-5",
+      "type": 5,
+      "dynamicTitle": "随访",
+      "guid": null,
+      "ywrq": null,
+      "expectedActivity": "FjhsfActivity",
+      "expectedFields": []
+    },
+    {
+      "id": "E01",
+      "param": "fjh-rh-type-6",
+      "type": 6,
+      "dynamicTitle": "随访",
+      "guid": null,
+      "ywrq": null,
+      "expectedActivity": "FjhrhsfActivity",
+      "expectedFields": []
+    },
+    {
+      "id": "E02",
+      "param": "jzjl-outpatient",
+      "type": 10,
+      "dynamicTitle": "接诊记录",
+      "guid": null,
+      "ywrq": null,
+      "expectedActivity": "JzjlMzDetailActivity",
+      "expectedFields": []
+    },
+    {
+      "id": "E02",
+      "param": "jzjl-inpatient",
+      "type": 10,
+      "dynamicTitle": "接诊记录",
+      "guid": null,
+      "ywrq": null,
+      "expectedActivity": "JzjlZyDetailActivity",
+      "expectedFields": []
+    },
+    {
+      "id": "E03",
+      "param": "exam-type-7",
+      "type": 7,
+      "dynamicTitle": "体检",
+      "guid": "fccfba97-5ae0-41c4-9cf7-482630b3ca8f",
+      "ywrq": "2026-11-02",
+      "expectedDynamicText": "测试卫生院|2026-11-02",
+      "expectedActivity": "JktjXinActivity",
+      "expectedFields": ["52032110900105278", "2026-11-02"]
+    },
+    {
+      "id": "E03",
+      "param": "sign-type-8",
+      "type": 8,
+      "dynamicTitle": "家庭签约",
+      "guid": "30e5421b-10ac-446a-8de4-438512d86041",
+      "agreementNo": "1000011182154",
+      "ywrq": "2026-10-16",
+      "expectedDynamicText": "测试卫生院|2525635|2026-10-16",
+      "expectedActivity": "QyUserInfoNewActivity",
+      "expectedFields": ["52032110900105278", "已签约"]
+    },
+    {
+      "id": "E03",
+      "param": "first-visit-type-9",
+      "type": 9,
+      "dynamicTitle": "首诊",
+      "guid": "cf8d4c85-e11b-42ec-a60a-40df07057c81",
+      "ywrq": "2026-10-16",
+      "expectedDynamicText": "测试卫生院|2026-10-16",
+      "expectedActivity": "SzxyxtActivity",
+      "expectedFields": ["52032110900105278", "2026-10-16"]
+    },
+    {
+      "id": "E04",
+      "param": "referral-type-11",
+      "type": 11,
+      "dynamicTitle": "转诊",
+      "guid": "16edfc81-1ef6-4f00-bc95-ed3cd22c88f4",
+      "ywrq": "2026-11-16",
+      "expectedDynamicText": "2026-11-16|测试卫生院",
+      "expectedActivity": "ZzjlActivity",
+      "expectedFields": ["52032110900105278", "2026-11-16", "测试卫生院"]
+    },
+    {
+      "id": "E04",
+      "param": "consult-type-12",
+      "type": 12,
+      "dynamicTitle": "会诊",
+      "guid": null,
+      "ywrq": null,
+      "expectedActivity": "HzjlDetailActivity",
+      "expectedFields": []
+    }
+  ]
+}

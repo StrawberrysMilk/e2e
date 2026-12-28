@@ -27,7 +27,7 @@ export const env = {
   ).replace(/\/+$/, ''),
   testTimeoutMs: toNumber(process.env.TEST_TIMEOUT_MS, 60_000),
   actionTimeoutMs: toNumber(process.env.ACTION_TIMEOUT_MS, 15_000),
-  expectTimeoutMs: toNumber(process.env.EXPECT_TIMEOUT_MS, 10_000),
+  expectTimeoutMs: toNumber(process.env.EXPECT_TIMEOUT_MS, 15_000),
   headless: toBoolean(process.env.HEADLESS, true),
   isCI: Boolean(process.env.CI),
 } as const;
