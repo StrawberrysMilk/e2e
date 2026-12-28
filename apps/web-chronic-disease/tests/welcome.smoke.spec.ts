@@ -1,8 +1,19 @@
 import { test, expect } from '../../../core/fixtures/base.fixture';
 import { getWebAppConfig, hasAuthStateFile } from '../../../config/env';
 import { applyAllureMeta } from '../../../core/helpers/allure.helper';
-import { ChronicDiseaseLayoutPage } from '../pages/layout.page';
-import { ChronicDiseaseWelcomePage } from '../pages/welcome.page';
+import {
+  sidebarMenu,
+  switchTopModule,
+  waitForLayoutReady,
+} from '../../../core/antd';
+import { statsOverviewHeading } from '../locators/welcome.locators';
+import {
+  expectChronicAuthenticated,
+  expectChronicCoreWidgetsVisible,
+  gotoChronicWelcome,
+  refreshChronicStats,
+  selectScreeningDisease,
+} from '../flows/welcome.flow';
 
 const appConfig = getWebAppConfig('web-chronic-disease');
 
@@ -22,40 +33,34 @@ test.describe('县域慢病管理中心系统 - 首页工作台冒烟 @smoke', (
   });
 
   test('已登录管理员访问工作台可正常看到主导航与核心统计卡片', async ({ page }) => {
-    const layout = new ChronicDiseaseLayoutPage(page);
-    const welcome = new ChronicDiseaseWelcomePage(page);
-
     await test.step('打开首页工作台并确认免登复用生效', async () => {
-      await welcome.goto();
-      await welcome.expectAuthenticated();
+      await gotoChronicWelcome(page);
+      await expectChronicAuthenticated(page);
     });
 
     await test.step('验证主框架与首页五大核心区域展示完整', async () => {
-      await layout.expectReady();
-      await welcome.expectCoreWidgetsVisible();
+      await waitForLayoutReady(page);
+      await expectChronicCoreWidgetsVisible(page);
       await expect(page.getByText('档案总数', { exact: false }).first()).toBeVisible();
     });
   });
 
   test('工作台支持切换顶部模块、筛选待筛查病种并刷新统计概览', async ({ page }) => {
-    const layout = new ChronicDiseaseLayoutPage(page);
-    const welcome = new ChronicDiseaseWelcomePage(page);
-
-    await welcome.goto();
-    await welcome.expectAuthenticated();
-    await layout.expectReady();
+    await gotoChronicWelcome(page);
+    await expectChronicAuthenticated(page);
+    await waitForLayoutReady(page);
 
     await test.step('切换顶部模块「统计中心」后再切回「业务管理」', async () => {
-      await layout.switchTopModule('统计中心');
-      await layout.switchTopModule('业务管理');
-      await expect(layout.sidebar.getByText('档案管理').first()).toBeVisible();
+      await switchTopModule(page, '统计中心');
+      await switchTopModule(page, '业务管理');
+      await expect(sidebarMenu(page).getByText('档案管理').first()).toBeVisible();
     });
 
     await test.step('切换待筛查病种筛选为「高血压」并执行统计刷新', async () => {
-      await welcome.selectScreeningDisease('高血压');
-      await welcome.refreshStats();
+      await selectScreeningDisease(page, '高血压');
+      await refreshChronicStats(page);
       await expect(page).toHaveURL(/\/welcome/);
-      await expect(welcome.statsOverviewHeading).toBeVisible();
+      await expect(statsOverviewHeading(page)).toBeVisible();
     });
   });
 });

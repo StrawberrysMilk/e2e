@@ -1,9 +1,23 @@
 import { test, expect } from '../../../core/fixtures/base.fixture';
 import { getWebAppConfig, hasAuthStateFile } from '../../../config/env';
 import { applyAllureMeta } from '../../../core/helpers/allure.helper';
-import { ChronicDiseaseLayoutPage } from '../pages/layout.page';
-import { ChronicDiseaseWelcomePage } from '../pages/welcome.page';
-import { ChronicListPage } from '../pages/list.page';
+import {
+  clearSearchAndReload,
+  getPaginationTotal,
+  getPaginationTotalOrZero,
+  mainArea,
+  openSidebarSubmenu,
+  searchByKeyword,
+  waitForActiveTab,
+  waitForLayoutReady,
+  waitForTableReady,
+} from '../../../core/antd';
+import { keywordSearchInput } from '../locators/health-record.locators';
+import {
+  expectChronicAuthenticated,
+  gotoChronicWelcome,
+} from '../flows/welcome.flow';
+import { expectChronicListLoaded } from '../flows/health-record.flow';
 
 const appConfig = getWebAppConfig('web-chronic-disease');
 
@@ -21,60 +35,54 @@ test.describe('县域慢病管理中心系统 - 专病人群管理 @chronic-dise
       severity: 'critical',
     });
 
-    const welcome = new ChronicDiseaseWelcomePage(page);
-    const layout = new ChronicDiseaseLayoutPage(page);
-    await welcome.goto();
-    await welcome.expectAuthenticated();
-    await layout.expectReady();
+    await gotoChronicWelcome(page);
+    await expectChronicAuthenticated(page);
+    await waitForLayoutReady(page);
   });
 
   test('进入高血压专病管理列表后首屏在管记录正常加载 @smoke', async ({ page }) => {
-    const layout = new ChronicDiseaseLayoutPage(page);
-    const list = new ChronicListPage(page);
+    const area = mainArea(page);
 
     await test.step('从左侧「专病人群管理 -> 高血压专病管理」打开列表', async () => {
-      await layout.openSidebarSubmenu('专病人群管理', '高血压专病管理');
-      await layout.expectActiveTab('高血压专病管理');
+      await openSidebarSubmenu(page, '专病人群管理', '高血压专病管理');
+      await waitForActiveTab(page, '高血压专病管理');
     });
 
     await test.step('校验列表路由、首屏数据行与分页总数', async () => {
-      await list.expectLoaded(/\/gxygl/);
-      const total = await list.getPaginationTotal();
-      expect(total).toBeGreaterThan(0);
+      await expectChronicListLoaded(page, /\/gxygl/);
+      expect(await getPaginationTotal(area)).toBeGreaterThan(0);
     });
   });
 
   test('高血压专病列表按不存在的关键字查询返回空结果，清空后可恢复', async ({ page, runId }) => {
-    const layout = new ChronicDiseaseLayoutPage(page);
-    const list = new ChronicListPage(page);
+    const area = mainArea(page);
+    const input = keywordSearchInput(area);
 
-    await layout.openSidebarSubmenu('专病人群管理', '高血压专病管理');
-    await list.expectLoaded(/\/gxygl/);
-    const initialTotal = await list.getPaginationTotal();
+    await openSidebarSubmenu(page, '专病人群管理', '高血压专病管理');
+    await expectChronicListLoaded(page, /\/gxygl/);
+    const initialTotal = await getPaginationTotal(area);
 
     await test.step('搜索不存在的唯一测试关键字应返回空结果', async () => {
-      await list.searchByKeyword(`不存在_${runId}`);
+      await searchByKeyword(area, input, `不存在_${runId}`);
       await expect
-        .poll(() => list.getPaginationTotalOrZero(), { timeout: 15_000 })
+        .poll(() => getPaginationTotalOrZero(area), { timeout: 15_000 })
         .toBe(0);
     });
 
     await test.step('清空关键字并重新查询，验证恢复初始总数', async () => {
-      await list.clearKeywordAndReload();
+      await clearSearchAndReload(area, input);
       await expect
-        .poll(() => list.getPaginationTotal(), { timeout: 15_000 })
+        .poll(() => getPaginationTotal(area), { timeout: 15_000 })
         .toBe(initialTotal);
     });
   });
 
   test('专病人群管理下可切换至糖尿病专病管理列表并正常渲染', async ({ page }) => {
-    const layout = new ChronicDiseaseLayoutPage(page);
-    const list = new ChronicListPage(page);
+    const area = mainArea(page);
 
-    await layout.openSidebarSubmenu('专病人群管理', '糖尿病专病管理');
-    await layout.expectActiveTab('糖尿病专病管理');
-    await list.antd.waitForTableReady(list.mainArea, 20_000);
-    const total = await list.getPaginationTotalOrZero();
-    expect(total).toBeGreaterThanOrEqual(0);
+    await openSidebarSubmenu(page, '专病人群管理', '糖尿病专病管理');
+    await waitForActiveTab(page, '糖尿病专病管理');
+    await waitForTableReady(area, 20_000);
+    expect(await getPaginationTotalOrZero(area)).toBeGreaterThanOrEqual(0);
   });
 });

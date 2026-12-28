@@ -5,31 +5,33 @@
   "description": "多端 E2E 自动化测试基建（Web / H5 / APP / 小程序）",
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "doctor": "tsx scripts/doctor.ts",
     "auth:save": "tsx scripts/save-auth.ts",
-    "auth:save:chronic": "tsx scripts/save-auth.ts --app=web-chronic-disease",
     "test": "playwright test",
-    "test:web": "playwright test --project=web-public-health",
-    "test:web:headed": "playwright test --project=web-public-health --headed",
-    "test:web:smoke": "playwright test --project=web-public-health --grep @smoke",
-    "test:web:record": "playwright test --project=web-public-health --grep @health-record",
-    "test:web:chronic": "playwright test --project=web-chronic-disease",
-    "test:web:chronic:smoke": "playwright test --project=web-chronic-disease --grep @smoke",
-    "test:web:all": "playwright test --project=web-public-health --project=web-chronic-disease",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:web": "playwright test --project=web-public-health --project=web-chronic-disease",
     "test:app": "playwright test --project=app-android",
-    "test:app:ph": "playwright test --project=app-android --grep @app-public-health",
-    "test:all": "playwright test --project=web-public-health --project=web-chronic-disease --project=app-android",
     "test:h5": "playwright test --project=h5-mobile",
     "report:pw": "playwright show-report reports/playwright-html",
-    "report:allure:generate": "allure generate reports/allure-results -o reports/allure-html --clean",
-    "report:allure:open": "allure open reports/allure-html"
+    "report:allure:generate": "tsx scripts/allure-history.ts && allure generate reports/allure-results -o reports/allure-html --clean",
+    "report:allure:open": "allure open reports/allure-html",
+    "notify": "tsx scripts/notify.ts",
+    "notify:dry-run": "tsx scripts/notify.ts --dry-run"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.52.0",
+    "@types/mockjs": "^1.0.10",
     "@types/node": "^22.15.0",
     "allure-commandline": "^2.34.0",
     "allure-playwright": "^3.2.1",
     "dotenv": "^16.5.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "mockjs": "^1.1.0",
     "tsx": "^4.19.4",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.77.0"
   }
 }

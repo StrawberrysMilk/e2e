@@ -2,6 +2,7 @@ import { allure } from 'allure-playwright';
 
 export type PlatformKind = 'Web' | 'H5' | 'APP' | 'MiniProgram';
 export type SeverityLevel = 'blocker' | 'critical' | 'normal' | 'minor' | 'trivial';
+export type FailureCategory = 'env' | 'setup' | 'assertion' | 'cleanup' | 'timeout';
 
 export interface AllureMeta {
   /** 端别（用于多端总报告顶级分组） */
@@ -26,5 +27,20 @@ export async function applyAllureMeta(meta: AllureMeta): Promise<void> {
   await allure.tag(meta.platform.toLowerCase());
   if (meta.severity) {
     await allure.severity(meta.severity);
+  }
+}
+
+/**
+ * 标记统一的失败/阻塞分类标签（env / setup / assertion / cleanup / timeout）
+ * 让报告能一眼区分环境问题、夹具缺失与真实业务缺陷
+ */
+export async function markFailureCategory(
+  category: FailureCategory,
+  reason?: string
+): Promise<void> {
+  await allure.label('failureCategory', category);
+  await allure.tag(`category:${category}`);
+  if (reason) {
+    await allure.parameter('诊断说明', reason);
   }
 }

@@ -1,5 +1,13 @@
 import { test, expect } from '../../../core/fixtures/android.fixture';
 import { applyAllureMeta } from '../../../core/helpers/allure.helper';
+import {
+  byId,
+  byIdAndText,
+  ESTEEM_ID,
+  headerTitleByName,
+  moduleTileByName,
+} from '../locators/esteem.locators';
+import { ensureOnEsteemHome } from '../flows/esteem.flow';
 
 const MAIN_MODULES = [
   '公共卫生',
@@ -23,13 +31,15 @@ const PUBLIC_HEALTH_SUBMODULES = [
 ];
 
 test.describe('医事通 Esteem APP - Android 冒烟测试 @app @smoke', () => {
-  test.beforeEach(async () => {
+  test.beforeEach(async ({ android }) => {
     await applyAllureMeta({
       platform: 'APP',
       feature: '医事通 APP (Android) / 首页与公共卫生',
       story: '首页九宫格、机构信息与公共卫生入口导航',
       severity: 'blocker',
     });
+
+    await ensureOnEsteemHome(android);
   });
 
   test('APP 首页正常展示检索栏、联网模式、机构版本信息与九宫格并附带截图', async ({
@@ -40,20 +50,17 @@ test.describe('医事通 Esteem APP - Android 冒烟测试 @app @smoke', () => {
 
     const nodes = await test.step('导出首页界面节点树并核验关键控件', async () => {
       const ui = await android.dumpUi();
-      expect(android.findMatching(ui, { resourceId: 'com.zly.esteem:id/query_edit' }).length).toBe(1);
-      expect(android.findMatching(ui, { resourceId: 'com.zly.esteem:id/query_btn', text: '检索' }).length).toBe(1);
-      expect(android.findMatching(ui, { resourceId: 'com.zly.esteem:id/mode_spinner' }).length).toBe(1);
-      expect(android.findMatching(ui, { resourceId: 'com.zly.esteem:id/login_info_tv' }).length).toBe(1);
-      expect(android.findMatching(ui, { resourceId: 'com.zly.esteem:id/version_tv' }).length).toBe(1);
+      expect(android.findMatching(ui, byId(ESTEEM_ID.queryEdit))).toHaveLength(1);
+      expect(android.findMatching(ui, byIdAndText(ESTEEM_ID.queryBtn, '检索'))).toHaveLength(1);
+      expect(android.findMatching(ui, byId(ESTEEM_ID.modeSpinner))).toHaveLength(1);
+      expect(android.findMatching(ui, byId(ESTEEM_ID.loginInfo))).toHaveLength(1);
+      expect(android.findMatching(ui, byId(ESTEEM_ID.version))).toHaveLength(1);
       return ui;
     });
 
     await test.step('核验首页 9 个核心业务入口全部可见', async () => {
       for (const moduleName of MAIN_MODULES) {
-        const matched = android.findMatching(nodes, {
-          resourceId: 'com.zly.esteem:id/module_name',
-          text: moduleName,
-        });
+        const matched = android.findMatching(nodes, moduleTileByName(moduleName));
         expect(matched.length, `首页应展示模块入口「${moduleName}」`).toBeGreaterThanOrEqual(1);
       }
     });
@@ -69,21 +76,15 @@ test.describe('医事通 Esteem APP - Android 冒烟测试 @app @smoke', () => {
 
   test('点击「公共卫生」可进入子模块列表并按返回键回到首页', async ({ android }, testInfo) => {
     await test.step('确认当前处于首页后点击「公共卫生」', async () => {
-      await android.waitFor({ resourceId: 'com.zly.esteem:id/module_name', text: '公共卫生' });
-      await android.tap({ resourceId: 'com.zly.esteem:id/module_name', text: '公共卫生' });
+      await android.waitFor(moduleTileByName('公共卫生'));
+      await android.tap(moduleTileByName('公共卫生'));
     });
 
     await test.step('核验进入公共卫生二级页并包含核心子模块，附带截图留痕', async () => {
-      await android.waitFor(
-        { resourceId: 'com.zly.esteem:id/header_htv_subtitle', text: '公共卫生' },
-        10_000
-      );
+      await android.waitFor(headerTitleByName('公共卫生'), 10_000);
       const ui = await android.dumpUi();
       for (const subName of PUBLIC_HEALTH_SUBMODULES) {
-        const matched = android.findMatching(ui, {
-          resourceId: 'com.zly.esteem:id/module_name',
-          text: subName,
-        });
+        const matched = android.findMatching(ui, moduleTileByName(subName));
         expect(matched.length, `公共卫生页应包含「${subName}」`).toBeGreaterThanOrEqual(1);
       }
 
@@ -96,8 +97,8 @@ test.describe('医事通 Esteem APP - Android 冒烟测试 @app @smoke', () => {
 
     await test.step('按系统返回键回到首页并确认检索栏与九宫格恢复可见', async () => {
       await android.pressBack();
-      await android.waitFor({ resourceId: 'com.zly.esteem:id/query_edit' }, 15_000);
-      await android.waitFor({ resourceId: 'com.zly.esteem:id/main_grid_view' }, 10_000);
+      await android.waitFor(byId(ESTEEM_ID.queryEdit), 15_000);
+      await android.waitFor(byId(ESTEEM_ID.mainGridView), 10_000);
     });
   });
 });
