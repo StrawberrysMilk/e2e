@@ -1,13 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { test, expect } from '../../../core/fixtures/android.fixture';
-import { applyAllureMeta } from '../../../core/helpers/allure.helper';
-import { headerTitleByName } from '../locators/esteem.locators';
+import { test, expect } from '@/core/fixtures/android.fixture';
+import { applyAllureMeta } from '@/core/helpers/allure.helper';
+import { headerTitleByName } from '@/apps/app/locators/esteem.locators';
 import {
   ensureInResidentCenter,
   findDynamicRowWithScroll,
   waitAndCollectDetailFields,
-} from '../flows/esteem.flow';
+} from '@/apps/app/flows/esteem.flow';
 
 interface JmdazxCaseItem {
   id: 'E01' | 'E02' | 'E03' | 'E04';

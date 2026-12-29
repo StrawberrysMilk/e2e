@@ -1,4 +1,4 @@
-import type { AndroidSelector } from '../../../core/adapters/android-adb.adapter';
+import type { AndroidSelector } from '@/core/adapters/android-adb.adapter';
 
 export const ESTEEM_ID = {
   queryEdit: 'com.zly.esteem:id/query_edit',

@@ -1,3 +1,3 @@
-export * from './scope';
-export * from './locators';
-export * from './actions';
+export * from '@/core/antd/scope';
+export * from '@/core/antd/locators';
+export * from '@/core/antd/actions';

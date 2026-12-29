@@ -1,11 +1,11 @@
 import { test as base, expect, type Page } from '@playwright/test';
-import { createApiClient, type ApiClient } from '../api';
+import { createApiClient, type ApiClient } from '@/core/api';
 import {
   attachDiagnosticsCollector,
   type DiagnosticsCollector,
-} from '../diagnostics/collector';
-import { createRunId } from '../helpers/data.helper';
-import { markFailureCategory } from '../helpers/allure.helper';
+} from '@/core/diagnostics/collector';
+import { createRunId } from '@/core/helpers/data.helper';
+import { markFailureCategory } from '@/core/helpers/allure.helper';
 
 type CleanupFn = () => Promise<void> | void;
 

@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
-import { clickRadioOption, waitForSpinDone } from '../../../core/antd';
-import { assertSessionAlive } from '../../../core/fixtures/base.fixture';
+import { clickRadioOption, waitForSpinDone } from '@/core/antd';
+import { assertSessionAlive } from '@/core/fixtures/base.fixture';
 import {
   alertHeading,
   pendingScreeningHeading,
@@ -8,7 +8,7 @@ import {
   shortcutsHeading,
   statsOverviewHeading,
   todoHeading,
-} from '../locators/welcome.locators';
+} from '@/apps/web-chronic-disease/locators/welcome.locators';
 
 export async function gotoChronicWelcome(page: Page): Promise<void> {
   await page.goto('/welcome', { waitUntil: 'domcontentloaded' });

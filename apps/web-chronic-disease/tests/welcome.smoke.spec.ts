@@ -1,19 +1,19 @@
-import { test, expect } from '../../../core/fixtures/base.fixture';
-import { getWebAppConfig, hasAuthStateFile } from '../../../config/env';
-import { applyAllureMeta } from '../../../core/helpers/allure.helper';
+import { test, expect } from '@/core/fixtures/base.fixture';
+import { getWebAppConfig, hasAuthStateFile } from '@/config/env';
+import { applyAllureMeta } from '@/core/helpers/allure.helper';
 import {
   sidebarMenu,
   switchTopModule,
   waitForLayoutReady,
-} from '../../../core/antd';
-import { statsOverviewHeading } from '../locators/welcome.locators';
+} from '@/core/antd';
+import { statsOverviewHeading } from '@/apps/web-chronic-disease/locators/welcome.locators';
 import {
   expectChronicAuthenticated,
   expectChronicCoreWidgetsVisible,
   gotoChronicWelcome,
   refreshChronicStats,
   selectScreeningDisease,
-} from '../flows/welcome.flow';
+} from '@/apps/web-chronic-disease/flows/welcome.flow';
 
 const appConfig = getWebAppConfig('web-chronic-disease');
 

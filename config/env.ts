@@ -1,6 +1,6 @@
 import path from 'node:path';
 import dotenv from 'dotenv';
-import { getWebAppConfig, hasAuthStateFile } from './apps';
+import { getWebAppConfig, hasAuthStateFile } from '@/config/apps';
 
 // 优先加载本地 .env，不覆盖已注入的 CI 环境变量
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -39,4 +39,4 @@ export function hasWebAuthState(): boolean {
   return hasAuthStateFile(env.webAuthStatePath);
 }
 
-export { WEB_APPS, getWebAppConfig, hasAuthStateFile } from './apps';
+export { WEB_APPS, getWebAppConfig, hasAuthStateFile } from '@/config/apps';

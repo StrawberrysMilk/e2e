@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import type { AndroidDevice, AndroidNode } from '../../../core/adapters/android-adb.adapter';
+import type { AndroidDevice, AndroidNode } from '@/core/adapters/android-adb.adapter';
 import {
   byId,
   byIdAndContains,
@@ -7,7 +7,7 @@ import {
   ESTEEM_ID,
   headerTitleByName,
   moduleTileByName,
-} from '../locators/esteem.locators';
+} from '@/apps/app/locators/esteem.locators';
 
 /**
  * 确保当前回到医事通 APP 首页九宫格

@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { pageOf, type Scope } from './scope';
+import { pageOf, type Scope } from '@/core/antd/scope';
 
 // ==========================================================
 // 1. 中后台通用壳层（顶部导航、左侧菜单、主工作区、多标签 Tab）

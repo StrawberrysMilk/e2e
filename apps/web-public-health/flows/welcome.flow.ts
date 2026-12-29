@@ -1,12 +1,12 @@
 import { expect, type Page } from '@playwright/test';
-import { waitForSpinDone } from '../../../core/antd';
-import { assertSessionAlive } from '../../../core/fixtures/base.fixture';
+import { waitForSpinDone } from '@/core/antd';
+import { assertSessionAlive } from '@/core/fixtures/base.fixture';
 import {
   notificationsHeading,
   refreshReminderButton,
   serviceReminderHeading,
   shortcutsHeading,
-} from '../locators/welcome.locators';
+} from '@/apps/web-public-health/locators/welcome.locators';
 
 export async function gotoWelcome(page: Page): Promise<void> {
   await page.goto('/welcome', { waitUntil: 'domcontentloaded' });

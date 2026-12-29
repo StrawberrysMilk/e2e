@@ -18,7 +18,7 @@ import {
   visiblePopconfirm,
   waitForSpinDone,
   waitForTableReady,
-} from '../../../core/antd';
+} from '@/core/antd';
 import {
   addButton,
   addressDetailInputs,
@@ -30,7 +30,7 @@ import {
   emptyAddressCascaders,
   searchButton,
   searchInput,
-} from '../locators/resident-health-record.locators';
+} from '@/apps/web-public-health/locators/resident-health-record.locators';
 
 export interface ResidentRowSummary {
   archiveNo: string;

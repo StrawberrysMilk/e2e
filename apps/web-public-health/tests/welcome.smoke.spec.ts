@@ -1,18 +1,18 @@
-import { test, expect } from '../../../core/fixtures/base.fixture';
-import { hasWebAuthState } from '../../../config/env';
-import { applyAllureMeta } from '../../../core/helpers/allure.helper';
+import { test, expect } from '@/core/fixtures/base.fixture';
+import { hasWebAuthState } from '@/config/env';
+import { applyAllureMeta } from '@/core/helpers/allure.helper';
 import {
   sidebarMenu,
   switchTopModule,
   waitForLayoutReady,
-} from '../../../core/antd';
-import { serviceReminderHeading } from '../locators/welcome.locators';
+} from '@/core/antd';
+import { serviceReminderHeading } from '@/apps/web-public-health/locators/welcome.locators';
 import {
   expectAuthenticated,
   expectCoreWidgetsVisible,
   gotoWelcome,
   refreshServiceReminders,
-} from '../flows/welcome.flow';
+} from '@/apps/web-public-health/flows/welcome.flow';
 
 test.describe('区域公共卫生系统 - 首页工作台冒烟 @smoke', () => {
   test.beforeEach(async ({}, testInfo) => {

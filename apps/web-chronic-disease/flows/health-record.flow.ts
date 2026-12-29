@@ -5,7 +5,7 @@ import {
   tableDataRows,
   waitForSpinDone,
   waitForTableReady,
-} from '../../../core/antd';
+} from '@/core/antd';
 import {
   addButton,
   editBirthInput,
@@ -13,7 +13,7 @@ import {
   editIdCardInput,
   editNameInput,
   searchButton,
-} from '../locators/health-record.locators';
+} from '@/apps/web-chronic-disease/locators/health-record.locators';
 
 export interface ChronicEditRecordSnapshot {
   name: string;
