@@ -1,10 +1,10 @@
-import { test, expect } from '../../../core/fixtures/base.fixture';
-import { hasWebAuthState } from '../../../config/env';
-import { applyAllureMeta } from '../../../core/helpers/allure.helper';
+import { test, expect } from '@/core/fixtures/base.fixture';
+import { hasWebAuthState } from '@/config/env';
+import { applyAllureMeta } from '@/core/helpers/allure.helper';
 import {
   generateTestIdCard,
   generateTestResidentName,
-} from '../../../core/helpers/data.helper';
+} from '@/core/helpers/data.helper';
 import {
   buttonByName,
   clearSearchAndReload,
@@ -19,15 +19,15 @@ import {
   waitForActiveTab,
   waitForLayoutReady,
   waitForSpinDone,
-} from '../../../core/antd';
+} from '@/core/antd';
 import {
   overviewHeading,
   searchInput,
-} from '../locators/resident-health-record.locators';
+} from '@/apps/web-public-health/locators/resident-health-record.locators';
 import {
   expectAuthenticated,
   gotoWelcome,
-} from '../flows/welcome.flow';
+} from '@/apps/web-public-health/flows/welcome.flow';
 import {
   cleanupResidentByKeyword,
   deleteResidentWithTripleConfirm,
@@ -37,7 +37,7 @@ import {
   openCreateResidentModal,
   saveCreateModalWithScoreDialog,
   searchResident,
-} from '../flows/resident-health-record.flow';
+} from '@/apps/web-public-health/flows/resident-health-record.flow';
 
 test.describe('区域公共卫生系统 - 居民健康档案 @health-record', () => {
   test.beforeEach(async ({ page }, testInfo) => {

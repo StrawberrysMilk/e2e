@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { env, hasAuthStateFile, WEB_APPS } from './config/env';
+import { env, hasAuthStateFile, WEB_APPS } from '@/config/env';
 
 // 从 config/apps.ts 自动生成所有已注册 Web 系统的 Project（新增系统无需改动默认配置）
 const webProjects = Object.values(WEB_APPS).map((app) => ({

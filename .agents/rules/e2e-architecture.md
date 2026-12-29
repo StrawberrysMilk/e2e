@@ -63,3 +63,8 @@ export async function deleteResidentWithConfirm(page: Page, rowIndex = 0): Promi
 
 - 现有存量 `apps/**/pages/*.page.ts` 类文件不在无需求时一次性重写；
 - **所有新增模块与新用例必须严格遵守三层纯函数规范**；后续触及旧文件进行较大改造时，按模块渐进迁移至 `locators / actions / flows`。
+
+## 6. 路径导入规范
+
+- 仓库内所有 TypeScript 模块导入**统一使用 `@/` 路径别名**（指向仓库根目录，已在 `tsconfig.json` 中配置 `"@/*": ["./*"]`），禁止在代码中使用 `../` 或 `./` 相对路径导入。
+- 示例：`@/core/fixtures/base.fixture`、`@/config/env`、`@/apps/web-chronic-disease/locators/health-report.locators`。

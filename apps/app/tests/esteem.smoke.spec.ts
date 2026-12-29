@@ -1,13 +1,13 @@
-import { test, expect } from '../../../core/fixtures/android.fixture';
-import { applyAllureMeta } from '../../../core/helpers/allure.helper';
+import { test, expect } from '@/core/fixtures/android.fixture';
+import { applyAllureMeta } from '@/core/helpers/allure.helper';
 import {
   byId,
   byIdAndText,
   ESTEEM_ID,
   headerTitleByName,
   moduleTileByName,
-} from '../locators/esteem.locators';
-import { ensureOnEsteemHome } from '../flows/esteem.flow';
+} from '@/apps/app/locators/esteem.locators';
+import { ensureOnEsteemHome } from '@/apps/app/flows/esteem.flow';
 
 const MAIN_MODULES = [
   '公共卫生',

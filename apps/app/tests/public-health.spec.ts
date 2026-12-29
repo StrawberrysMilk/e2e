@@ -1,17 +1,17 @@
-import { test, expect } from '../../../core/fixtures/android.fixture';
-import { applyAllureMeta } from '../../../core/helpers/allure.helper';
+import { test, expect } from '@/core/fixtures/android.fixture';
+import { applyAllureMeta } from '@/core/helpers/allure.helper';
 import {
   byId,
   byIdAndText,
   ESTEEM_ID,
   headerTitleByName,
   moduleTileByName,
-} from '../locators/esteem.locators';
+} from '@/apps/app/locators/esteem.locators';
 import {
   ensureOnEsteemHome,
   openPublicHealthSubmodule,
   returnToHomeFromPublicHealthSub,
-} from '../flows/esteem.flow';
+} from '@/apps/app/flows/esteem.flow';
 
 const CHRONIC_SUBMODULES = [
   '慢病登记管理',

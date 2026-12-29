@@ -3,7 +3,7 @@ import path from 'node:path';
 import readline from 'node:readline';
 import { stdin as input, stdout as output } from 'node:process';
 import { chromium } from '@playwright/test';
-import { getWebAppConfig, WEB_APPS } from '../config/apps';
+import { getWebAppConfig, WEB_APPS } from '@/config/apps';
 
 function parseAppId(argv: string[]): string {
   for (let i = 0; i < argv.length; i += 1) {

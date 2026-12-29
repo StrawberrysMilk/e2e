@@ -4,7 +4,7 @@ import {
   formItemByLabel,
   selectInScope,
   type Scope,
-} from '../../../core/antd';
+} from '@/core/antd';
 
 export const keywordSearchInput = (parent: Scope): Locator =>
   parent

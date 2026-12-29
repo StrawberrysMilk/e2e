@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { textByContent, type Scope } from '../../../core/antd';
+import { textByContent, type Scope } from '@/core/antd';
 
 export const statsOverviewHeading = (parent: Scope): Locator =>
   textByContent(parent, '数据统计概览');

@@ -17,8 +17,8 @@ import {
   visibleCascaderMenus,
   visibleDropdownMenu,
   visibleSelectOptions,
-} from './locators';
-import { pageOf, type Scope } from './scope';
+} from '@/core/antd/locators';
+import { pageOf, type Scope } from '@/core/antd/scope';
 
 // ==========================================================
 // 1. 同步与等待原语（严禁 waitForTimeout）

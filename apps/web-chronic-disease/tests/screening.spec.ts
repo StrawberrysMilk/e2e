@@ -1,6 +1,6 @@
-import { test, expect } from '../../../core/fixtures/base.fixture';
-import { getWebAppConfig, hasAuthStateFile } from '../../../config/env';
-import { applyAllureMeta } from '../../../core/helpers/allure.helper';
+import { test, expect } from '@/core/fixtures/base.fixture';
+import { getWebAppConfig, hasAuthStateFile } from '@/config/env';
+import { applyAllureMeta } from '@/core/helpers/allure.helper';
 import {
   buttonByName,
   getPaginationTotalOrZero,
@@ -9,12 +9,12 @@ import {
   waitForActiveTab,
   waitForLayoutReady,
   waitForTableReady,
-} from '../../../core/antd';
+} from '@/core/antd';
 import {
   expectChronicAuthenticated,
   gotoChronicWelcome,
-} from '../flows/welcome.flow';
-import { expectChronicListLoaded } from '../flows/health-record.flow';
+} from '@/apps/web-chronic-disease/flows/welcome.flow';
+import { expectChronicListLoaded } from '@/apps/web-chronic-disease/flows/health-record.flow';
 
 const appConfig = getWebAppConfig('web-chronic-disease');
 

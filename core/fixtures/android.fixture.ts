@@ -1,5 +1,5 @@
 import { test as base, expect } from '@playwright/test';
-import { createAndroidDevice, type AndroidDevice } from '../adapters/android-adb.adapter';
+import { createAndroidDevice, type AndroidDevice } from '@/core/adapters/android-adb.adapter';
 
 export interface AndroidFixtures {
   /** Android ADB 自动化设备句柄 */

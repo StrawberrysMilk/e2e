@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { WEB_APPS, hasAuthStateFile } from '../config/apps';
-import { createAndroidDevice } from '../core/adapters/android-adb.adapter';
+import { WEB_APPS, hasAuthStateFile } from '@/config/apps';
+import { createAndroidDevice } from '@/core/adapters/android-adb.adapter';
 
 const execFileAsync = promisify(execFile);
 

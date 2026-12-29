@@ -6,7 +6,7 @@ import {
   textByContent,
   textboxByName,
   type Scope,
-} from '../../../core/antd';
+} from '@/core/antd';
 
 export const searchInput = (parent: Scope): Locator =>
   textboxByName(parent, '查询条件');
