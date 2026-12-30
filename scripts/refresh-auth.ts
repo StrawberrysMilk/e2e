@@ -178,12 +178,18 @@ async function refreshPublicHealth(): Promise<void> {
     updates['pro__Access-JTI'] = wrapVueLs(inner.jti);
   }
   if (inner.loginInfo) {
-    updates['pro__LOGIN_INFO'] = wrapVueLs(inner.loginInfo);
+    // 与前端登录逻辑一致：删除密码字段后再写入 LOGIN_INFO，避免敏感值落盘
+    const safeLoginInfo = { ...inner.loginInfo };
+    delete safeLoginInfo.mm;
+    updates['pro__LOGIN_INFO'] = wrapVueLs(JSON.stringify(safeLoginInfo));
   }
   if (inner.loginOutput) {
     updates['pro__LOGIN_userInfo'] = wrapVueLs(inner.loginOutput);
-    if (inner.loginOutput.memuMsmds) {
-      updates['pro__LOGIN_Menus'] = wrapVueLs(inner.loginOutput.memuMsmds);
+    if (inner.loginOutput.menus) {
+      updates['pro__LOGIN_Menus'] = wrapVueLs(inner.loginOutput.menus);
+    }
+    if (inner.loginOutput.adminType !== undefined) {
+      updates['pro__ADMINTYPE'] = wrapVueLs(inner.loginOutput.adminType);
     }
   }
 
