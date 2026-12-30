@@ -8,6 +8,7 @@
     "lint": "eslint .",
     "doctor": "tsx scripts/doctor.ts",
     "auth:save": "tsx scripts/save-auth.ts",
+    "auth:refresh": "tsx scripts/refresh-auth.ts",
     "test": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
     "test:web": "playwright test --project=web-public-health --project=web-chronic-disease",
