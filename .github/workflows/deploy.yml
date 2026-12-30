@@ -1,12 +1,8 @@
-name: Deploy YST_e2e to Test Server
+name: Deploy YST_e2e to Test Server (Disabled - Migrated to GitLab CI)
 
+# 已按团队规范迁移至 GitLab CI（.gitlab-ci.yml）执行自动部署。
+# 此文件仅保留手动触发入口，push 到 main 不再自动触发 GitHub 部署。
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - '**.md'
-      - '.github/workflows/e2e.yml'
   workflow_dispatch:
     inputs:
       run_smoke:

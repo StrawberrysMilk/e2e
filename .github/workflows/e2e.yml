@@ -1,5 +1,6 @@
 name: YST_e2e Multi-Platform E2E
 
+# 定时巡检与自动部署已迁移至 GitLab CI（.gitlab-ci.yml），此处仅保留手动触发入口。
 on:
   workflow_dispatch:
     inputs:
@@ -12,9 +13,6 @@ on:
           - smoke
           - web
           - all
-  schedule:
-    # 每日北京时间 09:00（UTC 01:00）自动执行冒烟巡检
-    - cron: '0 1 * * *'
 
 jobs:
   e2e:

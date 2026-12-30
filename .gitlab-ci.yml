@@ -1,0 +1,65 @@
+# YST_e2e GitLab CI/CD 流水线
+# 适用 Runner：WIN-T0RJUK60ULT（executor = shell, shell = pwsh）
+# 说明：
+#   1. push 到 main 自动执行 deploy_to_server，将最新代码同步到 D:\YST_e2e（严格保留本地 .env / .auth / reports / run-e2e.ps1）
+#   2. test 阶段提供手动一键点击按钮（smoke / web），跑完自动刷新 Allure 与 Playwright 在线报告
+
+stages:
+  - deploy
+  - test
+
+default:
+  tags:
+    - yst-e2e
+
+variables:
+  DEPLOY_DIR: 'D:\YST_e2e'
+  REPORT_URL: 'http://221.13.18.102:40001/e2e-report/'
+  PW_REPORT_URL: 'http://221.13.18.102:40001/e2e-pw-report/'
+
+deploy_to_server:
+  stage: deploy
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  script:
+    - Write-Host "=== Syncing repository to $env:DEPLOY_DIR ==="
+    - |
+      if (-not (Test-Path $env:DEPLOY_DIR)) {
+        New-Item -ItemType Directory -Force -Path $env:DEPLOY_DIR | Out-Null
+      }
+      # 使用 robocopy /E 覆盖同步代码，严格排除敏感配置、登录态、依赖目录与历史报告
+      robocopy $env:CI_PROJECT_DIR $env:DEPLOY_DIR /E /NFL /NDL /NJH /NJS /NC /NS `
+        /XD ".git" ".github" "node_modules" "reports" ".auth" `
+        /XF ".env" "run-e2e.ps1"
+      # robocopy 返回码 0~7 均为正常（>=8 才代表复制错误）
+      if ($LASTEXITCODE -ge 8) {
+        Write-Error "robocopy failed with exit code $LASTEXITCODE"
+        exit $LASTEXITCODE
+      }
+      $global:LASTEXITCODE = 0
+    - Write-Host "=== Installing / updating dependencies ==="
+    - Set-Location $env:DEPLOY_DIR
+    - pnpm install --frozen-lockfile
+    - Write-Host "=== Deploy completed! Report URL: $env:REPORT_URL ==="
+
+run_smoke_test:
+  stage: test
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+      allow_failure: true
+  script:
+    - '& powershell -ExecutionPolicy Bypass -File "$env:DEPLOY_DIR\run-e2e.ps1" -Suite smoke'
+    - Write-Host "Allure Report: $env:REPORT_URL"
+    - Write-Host "Playwright Report: $env:PW_REPORT_URL"
+
+run_web_test:
+  stage: test
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+      allow_failure: true
+  script:
+    - '& powershell -ExecutionPolicy Bypass -File "$env:DEPLOY_DIR\run-e2e.ps1" -Suite web'
+    - Write-Host "Allure Report: $env:REPORT_URL"
+    - Write-Host "Playwright Report: $env:PW_REPORT_URL"
