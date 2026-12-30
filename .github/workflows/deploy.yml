@@ -1,0 +1,84 @@
+name: Deploy YST_e2e to Test Server
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - '.github/workflows/e2e.yml'
+  workflow_dispatch:
+    inputs:
+      run_smoke:
+        description: 部署完成后是否立即执行 smoke 冒烟并更新报告
+        required: true
+        default: true
+        type: boolean
+
+concurrency:
+  group: deploy-yst-e2e-server
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: 检出最新代码
+        uses: actions/checkout@v4
+
+      - name: 准备 SSH 密钥与 known_hosts
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_PORT" ] || [ -z "$DEPLOY_KEY" ]; then
+            echo "::error::缺少必要的 GitHub Secrets：DEPLOY_HOST / DEPLOY_PORT / DEPLOY_KEY"
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$DEPLOY_PORT" -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: 打包项目代码（排除本地敏感与运行产物）
+        run: |
+          tar -czf yst-e2e-deploy.tar.gz \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='node_modules' \
+            --exclude='reports' \
+            --exclude='.env' \
+            --exclude='.auth' \
+            .
+          ls -lh yst-e2e-deploy.tar.gz
+
+      - name: 上传部署包到服务器
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          scp -i ~/.ssh/deploy_key -P "$DEPLOY_PORT" -o StrictHostKeyChecking=yes \
+            yst-e2e-deploy.tar.gz \
+            "${DEPLOY_USER}@${DEPLOY_HOST}:D:/YST_e2e/yst-e2e-deploy.tar.gz"
+
+      - name: 解压并更新依赖（可选立即执行 smoke）
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          RUN_SMOKE: ${{ github.event_name == 'push' && 'true' || github.event.inputs.run_smoke }}
+        run: |
+          REMOTE_SCRIPT="Set-Location 'D:\YST_e2e'; tar -xzf 'D:\YST_e2e\yst-e2e-deploy.tar.gz' -C 'D:\YST_e2e'; Remove-Item 'D:\YST_e2e\yst-e2e-deploy.tar.gz' -Force; pnpm install --frozen-lockfile; if (\$LASTEXITCODE -ne 0) { exit \$LASTEXITCODE }; if ('${RUN_SMOKE}' -eq 'true') { & powershell -ExecutionPolicy Bypass -File 'D:\YST_e2e\run-e2e.ps1' -Suite smoke }"
+          ENCODED=$(printf '%s' "$REMOTE_SCRIPT" | iconv -f UTF-8 -t UTF-16LE | base64 -w 0)
+          ssh -i ~/.ssh/deploy_key -p "$DEPLOY_PORT" -o StrictHostKeyChecking=yes \
+            "${DEPLOY_USER}@${DEPLOY_HOST}" \
+            "powershell -NoProfile -EncodedCommand $ENCODED"
+
+      - name: 清理临时 SSH 密钥
+        if: always()
+        run: rm -f ~/.ssh/deploy_key yst-e2e-deploy.tar.gz
