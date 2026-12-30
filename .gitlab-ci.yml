@@ -22,7 +22,7 @@ deploy_to_server:
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
   script:
-    - Write-Host "=== Syncing repository to $env:DEPLOY_DIR ==="
+    - 'Write-Host "=== Syncing repository to $env:DEPLOY_DIR ==="'
     - |
       if (-not (Test-Path $env:DEPLOY_DIR)) {
         New-Item -ItemType Directory -Force -Path $env:DEPLOY_DIR | Out-Null
@@ -37,10 +37,10 @@ deploy_to_server:
         exit $LASTEXITCODE
       }
       $global:LASTEXITCODE = 0
-    - Write-Host "=== Installing / updating dependencies ==="
+    - 'Write-Host "=== Installing / updating dependencies ==="'
     - Set-Location $env:DEPLOY_DIR
     - pnpm install --frozen-lockfile
-    - Write-Host "=== Deploy completed! Report URL: $env:REPORT_URL ==="
+    - 'Write-Host "=== Deploy completed! Report URL: $env:REPORT_URL ==="'
 
 run_smoke_test:
   stage: test
@@ -50,8 +50,8 @@ run_smoke_test:
       allow_failure: true
   script:
     - '& powershell -ExecutionPolicy Bypass -File "$env:DEPLOY_DIR\run-e2e.ps1" -Suite smoke'
-    - Write-Host "Allure Report: $env:REPORT_URL"
-    - Write-Host "Playwright Report: $env:PW_REPORT_URL"
+    - 'Write-Host "Allure Report: $env:REPORT_URL"'
+    - 'Write-Host "Playwright Report: $env:PW_REPORT_URL"'
 
 run_web_test:
   stage: test
@@ -61,5 +61,5 @@ run_web_test:
       allow_failure: true
   script:
     - '& powershell -ExecutionPolicy Bypass -File "$env:DEPLOY_DIR\run-e2e.ps1" -Suite web'
-    - Write-Host "Allure Report: $env:REPORT_URL"
-    - Write-Host "Playwright Report: $env:PW_REPORT_URL"
+    - 'Write-Host "Allure Report: $env:REPORT_URL"'
+    - 'Write-Host "Playwright Report: $env:PW_REPORT_URL"'
